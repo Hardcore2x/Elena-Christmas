@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Christmas Mini Sessions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE editorial, confident. IDEA a holiday issue of a magazine. PICTURE a photo spread of the set.
+   COLOUR white paper, ink, burgundy, pine green. TYPE Bodoni Moda + Work Sans. LAYOUT masthead, spread grid, two-column details, reviews, FAQ, form. */
+:root{color-scheme:dark;--bg:#3a0a14;--deep:#26050c;--ink:#f7ecda;--mute:#d8c3b4;--acc:#d9b56c;--pine:#d9b56c;--onacc:#26050c;--line:rgba(217,181,108,.38);--field:#2c0710;--err:#ff9a8a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lato,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(30px,4.5vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.bk{display:grid;gap:18px}
+.bk label,.bk .lbl{display:grid;gap:6px;font-weight:600;font-size:15px}
+.bk input,.bk select,.bk textarea{font:inherit;font-size:16px;font-weight:400;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:inherit;min-height:46px;width:100%}
+.bk :focus-visible,.done :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;border:0;padding:0;margin:0}
+.types legend{margin-bottom:8px;padding:0}
+.types label{display:block;position:relative;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;font-weight:400;font-size:14px;line-height:1.45;background:var(--field)}
+.types input{position:absolute;opacity:0;width:1px;height:1px}
+.types label:has(input:checked){border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.types label:has(input:focus-visible){outline:2px solid var(--acc);outline-offset:2px}
+.types b{display:block;font-size:17px;margin-bottom:2px}
+.chips,.slots{display:flex;flex-wrap:wrap;gap:8px}
+.chip,.slot{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--field);color:inherit;cursor:pointer;white-space:nowrap}
+.chip.on,.slot.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.row2[hidden]{display:none}
+.sum{margin:0;font-size:15px}
+.err{color:var(--err);font-size:14px;margin:0;min-height:1.2em}
+.go{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:600;font-size:16px;min-height:50px;padding:0 26px;border-radius:999px;border:0;background:var(--acc);color:var(--onacc);cursor:pointer;text-decoration:none}
+.ghost{font:inherit;font-size:15px;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}
+.fine{font-size:14px;opacity:.8;margin:0}
+.done{display:grid;gap:14px}
+.done[hidden]{display:none}
+.done pre{white-space:pre-wrap;margin:0;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:16px;font:15px/1.5 inherit;font-family:inherit}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+</style>
+<style>.contact{margin:8px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px}.contact a{color:inherit;text-underline-offset:3px;overflow-wrap:anywhere;display:inline-flex;align-items:center;min-height:44px}</style>
+<style>.slot.off{background:#4a3a3c;color:#cdbfb8;border-color:#4a3a3c;text-decoration:line-through;text-decoration-thickness:2px;cursor:not-allowed}.chip small{font-size:12px;opacity:.8}</style>
+<style>.acts[hidden],.fine[hidden]{display:none}</style>
+
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="fold" x1="0" x2="56" y1="0" y2="0" gradientUnits="userSpaceOnUse" spreadMethod="repeat">
+<stop offset="0" stop-color="#3f0913"/><stop offset=".35" stop-color="#861a2c"/><stop offset=".55" stop-color="#a62a3e"/><stop offset=".8" stop-color="#6d1322"/><stop offset="1" stop-color="#3f0913"/></linearGradient>
+<linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".4" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#ffd58a" stop-opacity=".85"/><stop offset="1" stop-color="#ffd58a" stop-opacity="0"/></radialGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdb393"/><stop offset="1" stop-color="#a7865f"/></linearGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1f4a2e"/><stop offset=".6" stop-color="#2f6a40"/><stop offset="1" stop-color="#173823"/></linearGradient>
+<pattern id="plaid" width="26" height="26" patternUnits="userSpaceOnUse"><rect width="26" height="26" fill="#d8c8aa"/><rect width="26" height="7" y="10" fill="#7a1a28" opacity=".6"/><rect width="7" height="26" x="10" fill="#7a1a28" opacity=".45"/><rect width="26" height="1.5" y="3" fill="#24452f" opacity=".6"/><rect width="1.5" height="26" x="3" fill="#24452f" opacity=".5"/></pattern>
+<symbol id="scene" viewBox="0 0 600 700">
+<rect width="600" height="560" fill="url(#fold)"/><rect width="600" height="560" fill="url(#shade)"/>
+<rect y="548" width="600" height="152" fill="url(#floor)"/>
+<ellipse cx="300" cy="618" rx="270" ry="54" fill="#efe4d1"/>
+<path d="M0 34 Q150 96 300 40 T600 38" fill="none" stroke="#1d1a16" stroke-width="2"/>
+<g fill="#ffd27a"><circle cx="40" cy="52" r="6"/><circle cx="105" cy="68" r="6"/><circle cx="175" cy="70" r="6"/><circle cx="240" cy="58" r="6"/><circle cx="330" cy="36" r="6"/><circle cx="400" cy="22" r="6"/><circle cx="470" cy="24" r="6"/><circle cx="540" cy="34" r="6"/></g>
+<g fill="url(#glow)"><circle cx="40" cy="52" r="22"/><circle cx="105" cy="68" r="22"/><circle cx="175" cy="70" r="22"/><circle cx="240" cy="58" r="22"/><circle cx="330" cy="36" r="22"/><circle cx="400" cy="22" r="22"/><circle cx="470" cy="24" r="22"/><circle cx="540" cy="34" r="22"/></g>
+<ellipse cx="482" cy="606" rx="70" ry="12" fill="#000" opacity=".22"/>
+<polygon points="482,318 418,436 546,436" fill="url(#leaf)"/><polygon points="482,372 404,500 560,500" fill="url(#leaf)"/><polygon points="482,436 392,566 572,566" fill="url(#leaf)"/>
+<rect x="472" y="562" width="20" height="18" fill="#5b3a22"/><path d="M452 576h60l-6 34h-48z" fill="#b8924f"/>
+<polygon points="482,296 488,312 505,312 491,322 497,338 482,328 467,338 473,322 459,312 476,312" fill="#e8c46a"/>
+<g fill="#e8c46a"><circle cx="460" cy="420" r="6"/><circle cx="505" cy="470" r="6"/><circle cx="445" cy="540" r="6"/><circle cx="530" cy="545" r="6"/></g>
+<g fill="#b0182b"><circle cx="500" cy="410" r="6"/><circle cx="455" cy="478" r="6"/><circle cx="490" cy="530" r="7"/></g>
+<ellipse cx="112" cy="598" rx="44" ry="9" fill="#000" opacity=".22"/>
+<rect x="94" y="318" width="36" height="64" rx="4" fill="#141414"/><rect x="94" y="372" width="36" height="7" fill="#e8c46a"/>
+<rect x="97" y="380" width="30" height="32" rx="6" fill="#f1d3b3"/><rect x="97" y="404" width="30" height="16" rx="5" fill="#f4f1ea"/>
+<rect x="82" y="422" width="10" height="56" rx="5" fill="#9e1527"/><rect x="132" y="422" width="10" height="56" rx="5" fill="#9e1527"/>
+<rect x="90" y="418" width="44" height="76" rx="6" fill="#b0182b"/><rect x="90" y="470" width="44" height="7" fill="#141414"/>
+<g fill="#e8c46a"><circle cx="112" cy="432" r="3"/><circle cx="112" cy="446" r="3"/><circle cx="112" cy="460" r="3"/></g>
+<rect x="96" y="494" width="13" height="64" fill="#f4f1ea"/><rect x="115" y="494" width="13" height="64" fill="#f4f1ea"/>
+<rect x="93" y="556" width="17" height="38" rx="3" fill="#141414"/><rect x="114" y="556" width="17" height="38" rx="3" fill="#141414"/>
+<ellipse cx="300" cy="612" rx="110" ry="14" fill="#000" opacity=".18"/>
+<rect x="232" y="470" width="96" height="66" rx="24" fill="#ece0cb"/><rect x="306" y="482" width="84" height="58" rx="24" fill="#8c1c2e"/>
+<path d="M206 528 Q300 506 404 530 L414 606 Q300 622 196 604 Z" fill="url(#plaid)"/>
+<ellipse cx="208" cy="586" rx="58" ry="58" fill="url(#glow)"/><ellipse cx="404" cy="596" rx="44" ry="44" fill="url(#glow)"/>
+<path d="M194 556h28l-4-12h-20z" fill="#1d1a16"/><rect x="192" y="556" width="32" height="44" rx="3" fill="#1d1a16"/><rect x="198" y="562" width="20" height="32" fill="#ffcf6b"/>
+<path d="M394 576h20l-3-9h-14z" fill="#1d1a16"/><rect x="392" y="576" width="24" height="32" rx="3" fill="#1d1a16"/><rect x="397" y="581" width="14" height="22" fill="#ffcf6b"/>
+</symbol></defs></svg>
+
+<style>
+.garland{display:block;width:100%;height:70px}
+.garland .b{animation:tw 2.4s ease-in-out infinite}.garland .b:nth-child(3n){animation-delay:.8s}.garland .b:nth-child(3n+1){animation-delay:1.6s}
+@keyframes tw{50%{opacity:.35}}
+</style>
+<svg class="garland" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">
+<path d="M0 10 Q100 60 200 14 T400 14 T600 14 T800 14 T1000 14 T1200 14" fill="none" stroke="#1f3b26" stroke-width="14" stroke-linecap="round"/>
+<path d="M0 10 Q100 60 200 14 T400 14 T600 14 T800 14 T1000 14 T1200 14" fill="none" stroke="#2f5d3a" stroke-width="6" stroke-dasharray="3 9"/>
+<g fill="#ffd27a"><circle class="b" cx="50" cy="32" r="5"/><circle class="b" cx="100" cy="38" r="5"/><circle class="b" cx="150" cy="30" r="5"/><circle class="b" cx="250" cy="32" r="5"/><circle class="b" cx="300" cy="38" r="5"/><circle class="b" cx="350" cy="30" r="5"/><circle class="b" cx="450" cy="32" r="5"/><circle class="b" cx="500" cy="38" r="5"/><circle class="b" cx="550" cy="30" r="5"/><circle class="b" cx="650" cy="32" r="5"/><circle class="b" cx="700" cy="38" r="5"/><circle class="b" cx="750" cy="30" r="5"/><circle class="b" cx="850" cy="32" r="5"/><circle class="b" cx="900" cy="38" r="5"/><circle class="b" cx="950" cy="30" r="5"/><circle class="b" cx="1050" cy="32" r="5"/><circle class="b" cx="1100" cy="38" r="5"/><circle class="b" cx="1150" cy="30" r="5"/></g>
+<g fill="#b0182b"><circle cx="200" cy="22" r="7"/><circle cx="400" cy="22" r="7"/><circle cx="600" cy="22" r="7"/><circle cx="800" cy="22" r="7"/><circle cx="1000" cy="22" r="7"/></g>
+</svg>
+<style>
+.mast span{color:var(--acc)!important}
+.mast{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-bottom:3px double var(--acc);padding:16px max(5vw,16px);font-size:14px}
+.mast b{font-family:"Playfair Display",Georgia,serif;font-size:22px;font-weight:500}
+.mast span{color:var(--mute);align-self:end}
+.head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:end}
+.head h1{font-size:clamp(44px,7vw,84px);letter-spacing:-.01em}
+.head h1 i{color:var(--acc)}
+.head p{font-size:18px;color:var(--mute);margin:0}
+.head .go{margin-top:18px}
+.spread{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:10px;margin-top:clamp(24px,3vw,40px);aspect-ratio:16/8}
+.spread svg{display:block;width:100%;height:100%;border-radius:4px;box-shadow:0 0 0 2px #b8924f}
+.spread .big{grid-row:span 2}
+.cap{font-size:13px;color:var(--mute);margin:8px 0 0}
+@media(max-width:760px){.head{grid-template-columns:1fr}.spread{grid-template-columns:1fr 1fr;grid-template-rows:auto;aspect-ratio:auto}.spread .big{grid-column:span 2;grid-row:auto;aspect-ratio:1}.spread svg:not(.big){aspect-ratio:1}}
+</style>
+<header class="mast"><b>Elena Art &amp; Co. <small style="font-size:14px;font-family:Lato,sans-serif">Photography</small></b><span>The holiday issue · December 2026 · Sacramento</span></header>
+<section class="band wrap">
+<div class="head">
+<h1>Christmas mini sessions, <i>in burgundy</i></h1>
+<div><p>Twenty cozy minutes on a curtain-and-lanterns set in the studio, December 12–13 and 19–20 — or a longer session in your own home on weekdays.</p><a class="go" href="#book">Book a slot</a></div>
+</div>
+<div class="spread">
+<svg class="big" viewBox="40 20 520 640" preserveAspectRatio="xMidYMid slice" role="img" aria-label="The full Christmas set"><use href="#scene" width="600" height="700"/></svg>
+<svg viewBox="20 300 300 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Nutcracker detail"><use href="#scene" width="600" height="700"/></svg>
+<svg viewBox="400 280 170 170" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Tree with star"><use href="#scene" width="600" height="700"/></svg>
+<svg viewBox="180 450 250 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Pillows, plaid and lanterns"><use href="#scene" width="600" height="700"/></svg>
+<svg viewBox="0 0 300 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Curtain and string lights"><use href="#scene" width="600" height="700"/></svg>
+</div>
+<p class="cap">Illustrations of our set — swap in your trial photos before publishing.</p>
+</section>
+<style>
+.det{border-top:1px solid var(--line);background:var(--deep)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px}
+.opt{border:1px solid rgba(217,181,108,.45);border-radius:18px;padding:28px;background:linear-gradient(180deg,rgba(217,181,108,.08),transparent)}
+.opt h3{font-size:26px}
+.price{font-family:"Playfair Display",Georgia,serif;font-size:46px;color:var(--acc);margin:8px 0 12px;line-height:1}
+.opt ul{margin:0 0 22px;padding-left:20px;color:var(--mute)}.opt li{margin:4px 0}
+.opt button{font:inherit;font-weight:700;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer}
+.opt button:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
+</style>
+<section class="band det"><div class="wrap">
+<div class="two">
+<article class="opt"><h3>Studio mini</h3><div class="price">$150</div><ul><li>20 minutes on our Christmas set</li><li>10–15 edited photos within a week</li><li>Up to 4 people — e.g. 2 adults and 2 kids</li><li>Sat–Sun, Dec 12–13 &amp; 19–20, 10 AM – 6 PM</li><li>Dec 19–20 photos delivered before Christmas</li></ul><button type="button" data-pick="studio">Choose studio</button></article>
+<article class="opt"><h3>At your home</h3><div class="price">$250</div><ul><li>40 minutes, we bring all the props</li><li>10–15 edited photos within a week</li><li>Weekdays, 10 AM – 6 PM</li><li>+$20–30 travel if you’re over 30 miles away</li></ul><button type="button" data-pick="home">Choose at-home</button></article>
+</div></div></section>
+<style>
+.faq .wrap{max-width:820px}
+.faq h2{font-size:clamp(32px,4vw,44px);margin-bottom:24px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:18px 0;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:44px}
+summary::after{content:"+";font-size:22px;line-height:1;color:var(--acc)}
+details[open] summary::after{content:"–"}
+summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+details p{margin:0 0 18px;color:var(--mute)}
+</style>
+<section class="band faq"><div class="wrap">
+<h2>Questions</h2>
+<details><summary>How do I hold my slot?</summary><p>Send the booking form. We text you Zelle or Venmo details for a $25 deposit; your time is confirmed once it arrives. The rest is paid on the day of the shoot.</p></details>
+<details><summary>Where is the studio?</summary><p>In Sacramento. We send the exact address after you book.</p></details>
+<details><summary>How many people can be in the photo?</summary><p>Up to 4 per studio session — for example, 2 adults and 2 kids. That’s what fits on our 10 ft backdrop; no extra fee.</p></details>
+<details><summary>When do we get the photos?</summary><p>10–15 edited photos for either session, within a week. Sessions on December 19–20 are delivered before Christmas — by December 25 at the latest.</p></details>
+<details><summary>Can you come to our house?</summary><p>Yes, on weekdays. We bring the curtain, tree and props and need about 20 minutes to set up. $250 for 40 minutes, plus $20–30 travel beyond 30 miles.</p></details>
+</div></section>
+<style>
+.paper{background:#f7ecda;color:#2a1418;border:2px solid var(--acc);border-radius:20px;padding:clamp(22px,4vw,44px);--acc:#8c1c2e;--onacc:#fff;--line:#dccbb2;--field:#fffaf1;--err:#a3211b;color-scheme:light}.paper h2{color:#5a0f1d}
+.book .wrap{max-width:720px}
+.book h2{font-size:clamp(32px,4vw,44px);margin-bottom:24px}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:0 16px 34px}
+</style>
+<section class="band book" id="book"><div class="wrap paper">
+<h2>Book your session</h2>
+<form class="bk" id="bk" name="booking" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+<input type="hidden" name="form-name" value="booking"><p hidden><label>Leave empty<input name="bot-field" id="bk-bot"></label></p>
+<fieldset class="types"><legend class="lbl">Choose your session</legend>
+<label><input type="radio" name="t" value="studio" checked><b>Studio mini · $150</b>20 min · 10–15 edited photos · up to 4 people · Dec 12–13 &amp; 19–20</label>
+<label><input type="radio" name="t" value="home"><b>At your home · $250</b>40 min · 10–15 edited photos · weekdays · we bring the set</label>
+</fieldset>
+<div id="bk-studio"><span class="lbl">Day</span><div class="chips" id="bk-days"></div></div>
+<div id="bk-home" hidden class="row2"><label>Date (Mon–Fri)<input type="date" id="bk-date" min="2026-12-07" max="2026-12-24"></label><label>City or address<input id="bk-addr" autocomplete="street-address" placeholder="e.g. Elk Grove"></label></div>
+<div><span class="lbl">Start time</span><div class="slots" id="bk-slots"></div></div>
+<div class="row2"><label>Your name<input id="bk-name" autocomplete="name"></label><label>Phone<input id="bk-phone" type="tel" autocomplete="tel" placeholder="(916) 555-0123"></label></div>
+<div class="row2"><label>People in the photo<select id="bk-ppl"></select></label><label>Kids' ages (optional)<input id="bk-kids" placeholder="e.g. 3 and 6"></label></div>
+<label>Anything we should know? (optional)<textarea id="bk-note" rows="2"></textarea></label>
+<p class="sum" id="bk-sum"></p>
+<p class="err" id="bk-err" role="alert"></p>
+<button class="go" type="submit" id="bk-send">Request this slot</button>
+<p class="fine">A $25 deposit holds your slot. After you send the request, we text you Zelle or Venmo details; the rest is paid on the day of the shoot.</p>
+</form>
+<div class="done" id="bk-done" hidden>
+<p class="lbl" id="bk-status">Almost done — send us this message to request your slot:</p>
+<pre id="bk-msg"></pre>
+<div class="acts" id="bk-acts"><a class="go" id="bk-sms" href="#">Text it to us</a><button class="ghost" type="button" id="bk-copy">Copy message</button><button class="ghost" type="button" id="bk-back">Edit</button></div>
+<p class="fine" id="bk-fine">Our number: <b id="bk-num"></b>. We reply with payment details and confirm your time.</p>
+</div>
+<form name="booking" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="session"><input name="date"><input name="time"><input name="name"><input name="phone"><input name="people"><input name="kids"><input name="address"><textarea name="note"></textarea><textarea name="message"></textarea><input name="bot-field"></form>
+
+</div></section>
+<footer>Elena Art &amp; Co. · Photography · Sacramento, CA<p class="contact"><a href="https://instagram.com/es.artphoto">Instagram @es.artphoto</a> · <a href="mailto:stefaniaforemails@gmail.com">stefaniaforemails@gmail.com</a> · <a href="sms:+19165056408">(916) 505-6408</a></p></footer>
+<script>
+{
+// ▼ Put your real phone number here
+const PHONE='+19165056408', PHONE_TXT='(916) 505-6408';
+// ▼ Booked slots: add confirmed bookings here as 'YYYY-MM-DD HH:MM' (24h). Example: '2026-12-12 10:30'
+const BOOKED=[];
+// ▼ Google Apps Script web app URL (bookings sheet). Leave '' to skip.
+const API='https://script.google.com/macros/s/AKfycbxz0dxOOnFHBWNU23FAVPKqcEXIR5WRoSjKiNgnKwG5XMXRT3pdPdypy-DC6tNYwAYh/exec';
+const $=s=>document.querySelector(s);
+const DAYS=[['2026-12-12','Sat, Dec 12'],['2026-12-13','Sun, Dec 13'],['2026-12-19','Sat, Dec 19'],['2026-12-20','Sun, Dec 20']];
+const STUDIO=[];for(let m=600;m<1080;m+=30)STUDIO.push(m);
+const HOME=[600,690,780,870,960];
+const key=(d,m)=>d+' '+String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const taken=(d,m)=>BOOKED.includes(key(d,m));
+const fmt=m=>{let h=Math.floor(m/60),ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+String(m%60).padStart(2,'0')+' '+ap};
+let type='studio',day=DAYS[0][0],slot=null;
+const info={studio:'Studio mini · 20 min · 10–15 edited photos · $150',home:'At-home session · 40 min · 10–15 edited photos · $250 (+$20–30 travel beyond 30 miles)'};
+function draw(){
+  $('#bk-days').innerHTML=DAYS.map(([v,l])=>`<button type="button" class="chip${v===day?' on':''}" data-day="${v}">${l} <small>· ${STUDIO.filter(m=>!taken(v,m)).length?STUDIO.filter(m=>!taken(v,m)).length+' left':'full'}</small></button>`).join('');
+  const d=type==='studio'?day:$('#bk-date').value;
+  $('#bk-slots').innerHTML=(type==='studio'?STUDIO:HOME).map(m=>taken(d,m)?`<button type="button" class="slot off" disabled>${fmt(m)} · booked</button>`:`<button type="button" class="slot${m===slot?' on':''}" data-m="${m}" aria-pressed="${m===slot}">${fmt(m)}</button>`).join('');
+  $('#bk-studio').hidden=type!=='studio';$('#bk-home').hidden=type!=='home';
+  const max=type==='studio'?4:6,cur=+$('#bk-ppl').value||2;
+  $('#bk-ppl').innerHTML=Array.from({length:max},(_,i)=>`<option${i+1===Math.min(cur,max)?' selected':''}>${i+1}</option>`).join('');
+  $('#bk-sum').textContent=info[type]+' · $25 deposit';
+}
+document.querySelectorAll('input[name=t]').forEach(r=>r.addEventListener('change',()=>{type=r.value;slot=null;draw()}));
+$('#bk-days').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(b){day=b.dataset.day;slot=null;draw()}});
+$('#bk-date').addEventListener('change',()=>{slot=null;draw()});
+$('#bk-slots').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){slot=+b.dataset.m;draw()}});
+document.querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click',()=>{const r=document.querySelector(`input[name=t][value=${b.dataset.pick}]`);if(r){r.checked=true;type=r.value;slot=null;draw();document.getElementById('book')?.scrollIntoView({behavior:'smooth'})}}));
+$('#bk').addEventListener('submit',async e=>{
+  e.preventDefault();const err=$('#bk-err');
+  const name=$('#bk-name').value.trim(),phone=$('#bk-phone').value.trim();
+  let when;
+  if(type==='home'){
+    const v=$('#bk-date').value;if(!v)return err.textContent='Please pick a date.';
+    const d=new Date(v+'T12:00');if(d.getDay()%6===0)return err.textContent='At-home sessions are on weekdays. Weekends are studio days.';
+    if(!$('#bk-addr').value.trim())return err.textContent='Please add your city or address.';
+    when=d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+  }else when=DAYS.find(x=>x[0]===day)[1];
+  if(slot===null)return err.textContent='Please pick a start time.';
+  if(!name)return err.textContent='Please add your name.';
+  if(phone.replace(/\D/g,'').length<10)return err.textContent='Please add a phone number we can text.';
+  err.textContent='';
+  const kids=$('#bk-kids').value.trim(),note=$('#bk-note').value.trim();
+  const msg=['Hi! I’d like to book a Christmas mini session.',
+    'Session: '+(type==='studio'?'Studio mini (20 min, $150)':'At home (40 min, $250)'),
+    'When: '+when+' at '+fmt(slot),
+    type==='home'?'Address: '+$('#bk-addr').value.trim():'',
+    'Name: '+name,'Phone: '+phone,
+    'People: '+$('#bk-ppl').value+(kids?' (kids: '+kids+')':''),
+    note?'Note: '+note:''].filter(Boolean).join('\n');
+  if($('#bk-bot').value)return;
+  const btn=$('#bk-send');btn.disabled=true;btn.textContent='Sending…';
+  let sent=false;
+  const dkey=type==='studio'?day:$('#bk-date').value, skey=key(dkey,slot);
+  if(API){try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({slot:skey,session:type==='studio'?'Studio mini $150':'At home $250',name,phone,people:$('#bk-ppl').value,kids,address:type==='home'?$('#bk-addr').value.trim():'',note,message:msg,bot:$('#bk-bot').value})});const j=await r.json();
+    if(j.ok===false&&j.reason==='taken'){BOOKED.push(skey);slot=null;draw();btn.disabled=false;btn.textContent='Request this slot';return err.textContent='Sorry, that time was just booked. Please pick another one.'}
+    sent=j.ok===true}catch(_){}}
+  if(!sent&&!API)try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'booking',session:type==='studio'?'Studio mini $150':'At home $250',date:when,time:fmt(slot),name,phone,people:$('#bk-ppl').value,kids,address:type==='home'?$('#bk-addr').value.trim():'',note,message:msg}).toString()});sent=r.ok}catch(_){}
+  btn.disabled=false;btn.textContent='Request this slot';
+  $('#bk-status').textContent=sent?'Request sent! We’ll text you shortly with Zelle or Venmo details to hold your slot.':'Almost done — send us this message to request your slot:';
+  $('#bk-acts').hidden=sent;$('#bk-fine').hidden=sent;
+  if(sent&&!BOOKED.includes(skey)){BOOKED.push(skey);draw()}
+  $('#bk-msg').textContent=msg;
+  $('#bk-sms').href='sms:'+PHONE+'?&body='+encodeURIComponent(msg);
+  $('#bk-num').textContent=PHONE_TXT;
+  $('#bk').hidden=true;$('#bk-done').hidden=false;$('#bk-done').scrollIntoView({block:'nearest'});
+});
+$('#bk-copy').addEventListener('click',async()=>{const b=$('#bk-copy');try{await navigator.clipboard.writeText($('#bk-msg').textContent);b.textContent='Copied'}catch(_){b.textContent='Select the text above to copy'}});
+$('#bk-back').addEventListener('click',()=>{$('#bk').hidden=false;$('#bk-done').hidden=true});
+draw();
+if(API){fetch(API).then(r=>r.json()).then(j=>{(j.booked||[]).forEach(k=>{if(typeof k==='string'&&!BOOKED.includes(k))BOOKED.push(k)});draw()}).catch(()=>{})}
+}
+</script>
+
+</body></html>
