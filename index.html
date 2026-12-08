@@ -104,11 +104,10 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-heigh
 .head h1 i{color:var(--acc)}
 .head p{font-size:18px;color:var(--mute);margin:0}
 .head .go{margin-top:18px}
-.spread{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:10px;margin-top:clamp(24px,3vw,40px);aspect-ratio:16/8}
-.spread svg{display:block;width:100%;height:100%;border-radius:4px;box-shadow:0 0 0 2px #b8924f}
-.spread .big{grid-row:span 2}
+.spread{margin-top:clamp(24px,3vw,40px)}
+.spread svg{display:block;width:100%;height:auto;aspect-ratio:600/410;border-radius:6px;box-shadow:0 0 0 2px #b8924f,0 30px 60px -30px #000}
 .cap{font-size:13px;color:var(--mute);margin:8px 0 0}
-@media(max-width:760px){.head{grid-template-columns:1fr}.spread{grid-template-columns:1fr 1fr;grid-template-rows:auto;aspect-ratio:auto}.spread .big{grid-column:span 2;grid-row:auto;aspect-ratio:1}.spread svg:not(.big){aspect-ratio:1}}
+@media(max-width:760px){.head{grid-template-columns:1fr}}
 </style>
 <header class="mast"><b>Elena Art &amp; Co. <small style="font-size:14px;font-family:Lato,sans-serif">Photography</small></b><span>The holiday issue · December 2026 · Sacramento</span></header>
 <section class="band wrap">
@@ -116,14 +115,7 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-heigh
 <h1>Christmas mini sessions, <i>in burgundy</i></h1>
 <div><p>Twenty cozy minutes on a curtain-and-lanterns set in the studio, December 12–13 and 19–20 — or a longer session in your own home on weekdays.</p><a class="go" href="#book">Book a slot</a></div>
 </div>
-<div class="spread">
-<svg class="big" viewBox="40 20 520 640" preserveAspectRatio="xMidYMid slice" role="img" aria-label="The full Christmas set"><use href="#scene" width="600" height="700"/></svg>
-<svg viewBox="20 300 300 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Nutcracker detail"><use href="#scene" width="600" height="700"/></svg>
-<svg viewBox="400 280 170 170" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Tree with star"><use href="#scene" width="600" height="700"/></svg>
-<svg viewBox="180 450 250 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Pillows, plaid and lanterns"><use href="#scene" width="600" height="700"/></svg>
-<svg viewBox="0 0 300 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Curtain and string lights"><use href="#scene" width="600" height="700"/></svg>
-</div>
-<p class="cap">Illustrations of our set — swap in your trial photos before publishing.</p>
+<div class="spread"><svg viewBox="0 250 600 410" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Our Christmas set: burgundy curtain, tree, nutcracker, pillows, plaid and lanterns"><use href="#scene" width="600" height="700"/></svg></div>
 </section>
 <style>
 .det{border-top:1px solid var(--line);background:var(--deep)}
