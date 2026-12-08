@@ -54,6 +54,10 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-heigh
 <style>.contact{margin:8px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px}.contact a{color:inherit;text-underline-offset:3px;overflow-wrap:anywhere;display:inline-flex;align-items:center;min-height:44px}</style>
 <style>.slot.off{background:#4a3a3c;color:#cdbfb8;border-color:#4a3a3c;text-decoration:line-through;text-decoration-thickness:2px;cursor:not-allowed}.chip small{font-size:12px;opacity:.8}</style>
 <style>.acts[hidden],.fine[hidden]{display:none}</style>
+<style>.chip:disabled{opacity:.5;cursor:not-allowed;text-decoration:line-through}.chip small.few{color:var(--acc);font-weight:700;opacity:1}
+.ghost.cal{display:inline-flex;align-items:center;text-decoration:none}
+@media(max-width:600px){#bk-days{display:grid;grid-template-columns:1fr 1fr}#bk-days .chip{padding:6px 10px;white-space:normal;line-height:1.25}#bk-days .chip small{display:block}}</style>
+<style>.chip.on small.few{color:inherit}</style>
 
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -123,7 +127,7 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-heigh
 <header class="mast"><b>Elena Art &amp; Co. <small style="font-size:14px;font-family:Lato,sans-serif">Photography</small></b><span>The holiday issue · December 2026 · Sacramento</span></header>
 <section class="band wrap">
 <div class="head">
-<h1>Christmas mini sessions, <i>in burgundy</i></h1>
+<h1>Christmas mini sessions <i>in Sacramento</i></h1>
 <div><p>Twenty cozy minutes on a curtain-and-lanterns set in the studio, December 12–13 and 19–20 — or a longer session in your own home on weekdays.</p><a class="go" href="#book">Book a slot</a></div>
 </div>
 <div class="spread"><svg viewBox="0 250 600 410" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Our Christmas set: burgundy curtain, tree, nutcracker, pillows, plaid and lanterns"><use href="#scene" width="600" height="700"/></svg></div>
@@ -176,7 +180,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:0 16px 34px}
 <label><input type="radio" name="t" value="home"><b>At your home · $250</b>40 min · 10–15 edited photos · weekdays · we bring the set</label>
 </fieldset>
 <div id="bk-studio"><span class="lbl">Day</span><div class="chips" id="bk-days"></div></div>
-<div id="bk-home" hidden class="row2"><label>Date (Mon–Fri)<input type="date" id="bk-date" min="2026-12-07" max="2026-12-24"></label><label>City or address<input id="bk-addr" autocomplete="street-address" placeholder="e.g. Elk Grove"></label></div>
+<div id="bk-home" hidden class="row2"><label>Date (Mon–Fri)<input type="date" id="bk-date" max="2026-12-24"></label><label>City or address<input id="bk-addr" autocomplete="street-address" placeholder="e.g. Elk Grove"></label></div>
 <div><span class="lbl">Start time</span><div class="slots" id="bk-slots"></div></div>
 <div class="row2"><label>Your name<input id="bk-name" autocomplete="name"></label><label>Phone<input id="bk-phone" type="tel" autocomplete="tel" placeholder="(916) 555-0123"></label></div>
 <div class="row2"><label>People in the photo<select id="bk-ppl"></select></label><label>Kids' ages (optional)<input id="bk-kids" placeholder="e.g. 3 and 6"></label></div>
@@ -189,6 +193,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:0 16px 34px}
 <div class="done" id="bk-done" hidden>
 <p class="lbl" id="bk-status">Almost done — send us this message to request your slot:</p>
 <pre id="bk-msg"></pre>
+<div class="acts" id="bk-cal" hidden><a class="go" id="bk-gcal" href="#" target="_blank" rel="noopener">Add to Google Calendar</a><a class="ghost cal" id="bk-ics" href="#" download="christmas-session.ics">Apple / Outlook calendar</a></div>
 <div class="acts" id="bk-acts"><a class="go" id="bk-sms" href="#">Text it to us</a><button class="ghost" type="button" id="bk-copy">Copy message</button><button class="ghost" type="button" id="bk-back">Edit</button></div>
 <p class="fine" id="bk-fine">Our number: <b id="bk-num"></b>. We reply with payment details and confirm your time.</p>
 </div>
@@ -210,11 +215,14 @@ const STUDIO=[];for(let m=600;m<1080;m+=30)STUDIO.push(m);
 const HOME=[600,690,780,870,960];
 const key=(d,m)=>d+' '+String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 const taken=(d,m)=>BOOKED.includes(key(d,m));
+const pad=n=>String(n).padStart(2,'0');
+const TOMORROW=(()=>{const d=new Date();d.setDate(d.getDate()+1);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())})();
+$('#bk-date').min=TOMORROW;
 const fmt=m=>{let h=Math.floor(m/60),ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+String(m%60).padStart(2,'0')+' '+ap};
 let type='studio',day=DAYS[0][0],slot=null;
 const info={studio:'Studio mini · 20 min · 10–15 edited photos · $150',home:'At-home session · 40 min · 10–15 edited photos · $250 (+$20–30 travel beyond 30 miles)'};
 function draw(){
-  $('#bk-days').innerHTML=DAYS.map(([v,l])=>`<button type="button" class="chip${v===day?' on':''}" data-day="${v}">${l} <small>· ${STUDIO.filter(m=>!taken(v,m)).length?STUDIO.filter(m=>!taken(v,m)).length+' left':'full'}</small></button>`).join('');
+  $('#bk-days').innerHTML=DAYS.map(([v,l])=>{const n=STUDIO.filter(m=>!taken(v,m)).length;return `<button type="button" class="chip${v===day?' on':''}" data-day="${v}"${n?'':' disabled'}>${l}${n===0?' <small>· full</small>':n<=3?' <small class="few">· only '+n+' left</small>':''}</button>`}).join('');
   const d=type==='studio'?day:$('#bk-date').value;
   $('#bk-slots').innerHTML=(type==='studio'?STUDIO:HOME).map(m=>taken(d,m)?`<button type="button" class="slot off" disabled>${fmt(m)} · booked</button>`:`<button type="button" class="slot${m===slot?' on':''}" data-m="${m}" aria-pressed="${m===slot}">${fmt(m)}</button>`).join('');
   $('#bk-studio').hidden=type!=='studio';$('#bk-home').hidden=type!=='home';
@@ -233,6 +241,7 @@ $('#bk').addEventListener('submit',async e=>{
   let when;
   if(type==='home'){
     const v=$('#bk-date').value;if(!v)return err.textContent='Please pick a date.';
+    if(v<TOMORROW||v>'2026-12-24')return err.textContent='Please pick a weekday between tomorrow and Dec 24.';
     const d=new Date(v+'T12:00');if(d.getDay()%6===0)return err.textContent='At-home sessions are on weekdays. Weekends are studio days.';
     if(!$('#bk-addr').value.trim())return err.textContent='Please add your city or address.';
     when=d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
@@ -261,6 +270,13 @@ $('#bk').addEventListener('submit',async e=>{
   $('#bk-status').textContent=sent?'Request sent! We’ll text you shortly with Zelle or Venmo details to hold your slot.':'Almost done — send us this message to request your slot:';
   $('#bk-acts').hidden=sent;$('#bk-fine').hidden=sent;
   if(sent&&!BOOKED.includes(skey)){BOOKED.push(skey);draw()}
+  if(sent){const len=type==='studio'?20:40,[y,mo,dd]=dkey.split('-'),st=y+mo+dd+'T'+pad(Math.floor(slot/60))+pad(slot%60)+'00',e2=slot+len,en=y+mo+dd+'T'+pad(Math.floor(e2/60))+pad(e2%60)+'00';
+    const title=(type==='studio'?'Christmas mini session':'Christmas photo session at home')+' — Elena Art & Co.',det='Booked via elenaartco.com. We will text you the details. Questions: (916) 505-6408';
+    const loc=type==='studio'?'Sacramento (address sent after booking)':$('#bk-addr').value.trim();
+    $('#bk-gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates='+st+'/'+en+'&ctz=America/Los_Angeles&details='+encodeURIComponent(det)+'&location='+encodeURIComponent(loc);
+    const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Elena Art & Co.//Booking//EN','BEGIN:VEVENT','UID:'+st+'-'+Date.now()+'@elenaartco.com','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;TZID=America/Los_Angeles:'+st,'DTEND;TZID=America/Los_Angeles:'+en,'SUMMARY:'+title,'LOCATION:'+loc.replace(/[,;]/g,' '),'DESCRIPTION:'+det.replace(/[,;]/g,' '),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+    $('#bk-ics').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);}
+  $('#bk-cal').hidden=!sent;
   $('#bk-msg').textContent=msg;
   $('#bk-sms').href='sms:'+PHONE+'?&body='+encodeURIComponent(msg);
   $('#bk-num').textContent=PHONE_TXT;
@@ -273,4 +289,11 @@ if(API){fetch(API).then(r=>r.json()).then(j=>{(j.booked||[]).forEach(k=>{if(type
 }
 </script>
 
+<style>.stick{display:none}
+@media(max-width:760px){.stick{display:flex;position:fixed;left:16px;right:16px;bottom:max(14px,env(safe-area-inset-bottom));z-index:20;justify-content:center;min-height:52px;align-items:center;border-radius:999px;background:var(--acc);color:var(--onacc);font-weight:700;text-decoration:none;box-shadow:0 10px 30px -8px #000;transition:opacity .25s,transform .25s}
+.stick.off{opacity:0;transform:translateY(20px);pointer-events:none}footer{padding-bottom:90px}}</style>
+<a class="stick off" id="stick" href="#book">Book a slot</a>
+<script>{const s=document.getElementById('stick'),seen=new Set();
+const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));s.classList.toggle('off',seen.size>0)});
+document.querySelectorAll('.head .go,#book').forEach(el=>io.observe(el));}</script>
 </body></html>
